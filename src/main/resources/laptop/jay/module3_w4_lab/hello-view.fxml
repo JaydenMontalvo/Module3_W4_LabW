@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1"
+           xmlns="http://javafx.com/javafx/21.0.6"
+           fx:controller="laptop.jay.module3_w4_lab.HelloController">
+
+    <!-- Background Image -->
+    <ImageView fx:id="backgroundImage" pickOnBounds="true" preserveRatio="false">
+        <image>
+            <Image url="@Campus2.jpg"/>
+        </image>
+    </ImageView>
+
+    <!-- Splash Screen -->
+    <VBox fx:id="splashScreen" alignment="CENTER" spacing="20.0"
+          maxWidth="Infinity" maxHeight="Infinity"
+          styleClass="screen splash">
+        <Label text="Welcome to My App" styleClass="title"/>
+        <Button text="Continue" onAction="#showLogin"/>
+    </VBox>
+
+    <!-- Login Screen -->
+    <VBox fx:id="loginScreen" alignment="CENTER" spacing="10.0"
+          maxWidth="Infinity" maxHeight="Infinity"
+          styleClass="screen login" visible="false">
+        <TextField promptText="Username"/>
+        <PasswordField promptText="Password"/>
+        <Button text="Login" onAction="#showLanding"/>
+        <Button text="Register" onAction="#showRegister"/>
+    </VBox>
+
+    <!-- Register Screen -->
+    <VBox fx:id="registerScreen" alignment="CENTER" spacing="10.0"
+          maxWidth="Infinity" maxHeight="Infinity"
+          styleClass="screen register" visible="false">
+        <TextField promptText="New Username"/>
+        <PasswordField promptText="New Password"/>
+        <Button text="Create Account" onAction="#showLogin"/>
+    </VBox>
+
+    <!-- Landing Screen -->
+    <VBox fx:id="landingScreen" alignment="CENTER" spacing="20.0"
+          maxWidth="Infinity" maxHeight="Infinity"
+          styleClass="screen landing" visible="false">
+        <Label text="Welcome!" styleClass="title"/>
+        <Button text="Logout" onAction="#showLogin"/>
+    </VBox>
+
+</StackPane>
